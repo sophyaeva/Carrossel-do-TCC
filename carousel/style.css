@@ -1,0 +1,122 @@
+
+.carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap:6rem;
+  margin-bottom: 1rem;
+  justify-content: center; /* centraliza no mobile */
+
+}
+
+.carousel-track-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.45s ease;
+  will-change: transform;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.carousel-slide {
+  flex: 0 0 300px; /* largura base do slide */
+  margin-right: 0.8rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 320px; /* altura maior */
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center 28%; /* rosto centralizado */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Zoom suave ao passar o mouse */
+.carousel-slide img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+}
+
+/* Botões do carrossel */
+.carousel-btn {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  color: var(--cor-texto);
+  font-size: 1.6rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.carousel-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.carousel-btn.prev {
+  left: 10px;
+}
+
+.carousel-btn.next {
+  right: 10px;
+}
+
+/* Slide ativo */
+.carousel-slide.current {
+  transform: scale(1.05);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.7);
+  z-index: 5;
+}
+
+
+/* Responsividade */
+@media (min-width: 600px) {
+  .carousel-slide {
+    flex: 0 0 340px; /* slide mais largo em telas médias */
+  }
+
+  .carousel-slide img {
+    height: 360px; /* altura maior */
+    object-position: center 30%; /* rosto centralizado */
+  }
+}
+
+@media (min-width: 992px) {
+  .carousel-slide {
+    flex: 0 0 380px; /* slide ainda mais largo em desktop */
+  }
+
+  .carousel-slide img {
+    height: 400px; /* altura maior */
+    object-position: center 32%; /* rosto centralizado */
+  }
+}
+
+/* Botões reutilizáveis (do base.css) podem ser estilizados com variáveis */
+.btn {
+  display: inline-block;
+  background-color: var(--cor-terciaria);
+  color: var(--cor-texto);
+  border: 2px solid rgba(173,172,172,0.6);
+  border-radius: 100px;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-family: var(--fonte-secundaria);
+  transition: 0.3s ease;
+}
